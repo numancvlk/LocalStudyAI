@@ -1,0 +1,153 @@
+:root {
+
+  --brand: #6f6bf0;
+
+  --brand-deep: #5651d4;
+
+  --brand-soft: rgba(111, 107, 240, 0.16);
+
+  --course-color: #6f6bf0;
+
+  --course-color-soft: rgba(111, 107, 240, 0.16);
+
+  --course-color-10: rgba(111, 107, 240, 0.1);
+
+  --course-color-20: rgba(111, 107, 240, 0.2);
+
+  --course-color-40: rgba(111, 107, 240, 0.4);
+
+  --course-color-60: rgba(111, 107, 240, 0.6);
+
+  --course-color-80: rgba(111, 107, 240, 0.8);
+
+  --bg-0: #14141c;
+
+  --bg-1: #16161f;
+
+  --bg-2: #181822;
+
+  --surface: #1d1e2a;
+
+  --surface-raised: #252636;
+
+  --surface-sunken: #171821;
+
+  --ink: #ececf4;
+
+  --ink-2: #c5c6d4;
+
+  --muted: #8b8ca3;
+
+  --faint: #6a6b80;
+
+  --line: rgba(236, 236, 244, 0.08);
+
+  --line-strong: rgba(236, 236, 244, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  --ok: #4fbf95;
+
+  --ok-soft: rgba(79, 191, 149, 0.16);
+
+  --err: #e2605a;
+
+  --err-soft: rgba(226, 96, 90, 0.16);
+
+  --warn: #f5b942;
+
+  --warn-soft: rgba(245, 185, 66, 0.16);
+
+  --font-display: Candara, "Segoe UI Semibold", Calibri, "Trebuchet MS", sans-serif;
+
+  --font-body: "Segoe UI", Candara, Calibri, sans-serif;
+
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+
+
+
+  --fs-xs: 0.6875rem;
+
+  --fs-sm: 0.8125rem;
+
+  --fs-md: 0.9375rem;
+
+  --fs-lg: 1.125rem;
+
+  --fs-xl: 1.5rem;
+
+  --fs-2xl: 2rem;
+
+  --fs-3xl: 2.75rem;
+
+
+
+  --lh-tight: 1.2;
+
+  --lh-snug: 1.35;
+
+  --lh-body: 1.55;
+
+
+
+
+  --sp-1: 0.25rem;
+
+  --sp-2: 0.5rem;
+
+  --sp-3: 0.75rem;
+
+  --sp-4: 1rem;
+
+  --sp-5: 1.25rem;
+
+  --sp-6: 1.5rem;
+
+  --sp-8: 2rem;
+
+  --sp-10: 2.5rem;
+
+  --sp-12: 3rem;
+
+
+
+
+  --r-sm: 6px;
+
+  --r-md: 10px;
+
+  --r-lg: 14px;
+
+  --r-xl: 18px;
+
+
+
+
+  --sidebar-w: 260px;
+
+  --sources-w: 360px;
+
+  --nav-h: 56px;
+
+  --content-max: 1280px;
+
+
+
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --dur-fast: 140ms;
+
+  --dur: 220ms;
+
+  --dur-slow: 380ms;
+
+}
+
+

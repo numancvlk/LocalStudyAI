@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yerel çalışan öğrenci asistanı — sohbet, flashcard, test, özet ve istatistik." />
+  <title>Yapay Zeka Destekli Çalışma Asistanı</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/views.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header class="top-nav" aria-label="Ana navigasyon">
+      <button type="button" id="nav-brand" class="nav-brand" data-nav="home">
+        Yapay Zeka Destekli Çalışma Asistanı
+      </button>
+      <nav class="top-nav-links" aria-label="Bölümler">
+        <button type="button" class="top-nav-item is-active" data-nav="home">Ana Sayfa</button>
+        <button type="button" class="top-nav-item" data-nav="courses">Derslerim</button>
+      </nav>
+    </header>
+
+    <div id="sources-overlay" class="sources-overlay" hidden></div>
+
+    <div class="app-body">
+      <div class="app-main">
+        <main class="content" id="main-content">
+          <section id="home-view" class="view home-view" aria-label="Ana sayfa">
+            <header class="view-hero">
+              <div class="view-hero-copy">
+                <h1 class="view-title">Yapay Zeka Destekli Çalışma Asistanı</h1>
+              </div>
+            </header>
+
+            <div id="dash-stats" class="dash-stats"></div>
+
+            <div class="dash-grid">
+              <section class="panel-block">
+                <header class="panel-head">
+                  <h2 class="panel-title">Derslerin</h2>
+                  <p class="panel-sub">Son Çalıştıkların</p>
+                </header>
+                <div id="dash-courses" class="dash-courses"></div>
+              </section>
+
+              <section class="panel-block">
+                <header class="panel-head">
+                  <h2 class="panel-title">Bu Hafta</h2>
+                  <p class="panel-sub">Önerilen Devam Noktaları</p>
+                </header>
+                <div id="week-list" class="week-list"></div>
+              </section>
+
+              <section class="panel-block panel-block--overview">
+                <header class="panel-head">
+                  <h2 class="panel-title">Genel İstatistikler</h2>
+                  <p class="panel-sub">Tüm Derslerin Özeti</p>
+                </header>
+                <div id="dash-overview" class="dash-overview" aria-label="Genel istatistikler"></div>
+              </section>
+
+              <section class="panel-block panel-block--donut">
+                <header class="panel-head">
+                  <h2 class="panel-title">Cevap Oranı</h2>
+                  <p class="panel-sub">Tüm Testlerden</p>
+                </header>
+                <div class="donut-row">
+                  <div id="dash-donut" class="donut-host"></div>
+                  <div id="dash-donut-legend" class="donut-legend"></div>
+                </div>
+                <header class="panel-head panel-head--nested">
+                  <h2 class="panel-title">Flashcard Oranı</h2>
+                  <p class="panel-sub">Bildim / Bilemedim</p>
+                </header>
+                <div class="donut-row">
+                  <div id="dash-donut-flash" class="donut-host"></div>
+                  <div id="dash-donut-flash-legend" class="donut-legend"></div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section id="courses-view" class="view courses-view" hidden aria-label="Derslerim">
+            <header class="view-hero view-hero--compact">
+              <div class="view-hero-copy">
+                <h1 class="view-title">Derslerim</h1>
+              </div>
+              <div class="view-hero-actions">
+                <button type="button" id="btn-new-course" class="btn btn-primary">
+                  <span class="btn-ico ico-plus" aria-hidden="true"></span>
+                  Ders Ekle
+                </button>
+              </div>
+            </header>
+            <div id="courses-page-grid" class="courses-page-grid"></div>
+            <p id="courses-page-empty" class="empty-state" hidden>
+              Henüz ders yok. <strong>Ders ekle</strong> ile başla.
+            </p>
+          </section>
+
+        <section id="course-view" class="view course-view" hidden aria-label="Ders">
+          <header class="course-header">
+            <div class="course-header-main">
+              <div class="course-accent" aria-hidden="true"></div>
+              <div>
+                <h1 id="course-title" class="course-title">Ders</h1>
+              </div>
+            </div>
+            <div class="course-header-actions">
+              <button type="button" id="btn-toggle-sources" class="btn btn-secondary btn-sm">Kaynaklar</button>
+              <button type="button" id="btn-change-color" class="btn btn-ghost btn-sm">Renk</button>
+              <button type="button" id="btn-rename-course" class="btn btn-ghost btn-sm">Yeniden Adlandır</button>
+              <button type="button" id="btn-delete-course" class="btn btn-ghost btn-sm btn-danger-text">Sil</button>
+            </div>
+          </header>
+
+          <div class="course-body">
+            <div class="course-main">
+              <div class="tab-bar" role="tablist" aria-label="Ders sekmeleri">
+                <button type="button" class="tab is-active" role="tab" data-tab="chat" aria-selected="true">Sohbet</button>
+                <button type="button" class="tab" role="tab" data-tab="flashcards" aria-selected="false">Flashcard</button>
+                <button type="button" class="tab" role="tab" data-tab="quizzes" aria-selected="false">Testler</button>
+                <button type="button" class="tab" role="tab" data-tab="summaries" aria-selected="false">Özetler</button>
+                <button type="button" class="tab" role="tab" data-tab="statistics" aria-selected="false">Ders İstatistikleri</button>
+              </div>
+
+              <div class="tab-panel is-active" data-panel="chat" role="tabpanel">
+                <div id="chat-list-header" class="section-toolbar">
+                  <div>
+                    <h2 class="section-title">Ders Sohbeti</h2>
+                    <p class="section-sub">Belgelerin Üzerinden Sorular Sor</p>
+                  </div>
+                  <button type="button" id="btn-clear-chat" class="btn btn-ghost btn-sm">Sohbeti Temizle</button>
+                </div>
+                <div class="chat-layout">
+                  <div class="chat-toolbar">
+                    <div class="chat-toolbar-top">
+                      <div id="active-docs-chips" class="doc-chips" aria-label="Seçili belgeler"></div>
+                    </div>
+                  </div>
+                  <div class="chat-log-wrap">
+                    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+                    <p id="chat-empty" class="empty-state chat-empty">
+                      Belgelerin Hazırsa Soru Sorabilirsin. Cevaplar Kaynak Sayfalarıyla Gelir.
+                    </p>
+                  </div>
+                  <form id="chat-form" class="chat-form">
+                    <label class="sr-only" for="chat-input">Mesaj</label>
+                    <textarea id="chat-input" class="chat-input" rows="1" placeholder="Dersin hakkında sor…" maxlength="4000"></textarea>
+                    <button type="submit" class="btn btn-primary btn-send" aria-label="Gönder">
+                      <span class="ico-send" aria-hidden="true"></span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="tab-panel" data-panel="flashcards" role="tabpanel" hidden>
+                <div id="flashcard-list-header" class="section-toolbar">
+                  <div>
+                    <h2 class="section-title">Flashcard Setleri</h2>
+                    <p class="section-sub">Belgelerinden Otomatik Flashcard Üret</p>
+                  </div>
+                  <button type="button" id="btn-generate-flashcards" class="btn btn-primary btn-sm">Yeni Set</button>
+                </div>
+                <div id="flashcard-set-list" class="set-card-grid"></div>
+                <p id="flashcard-empty" class="empty-state" hidden>Henüz Flashcard Seti Yok.</p>
+              </div>
+
+
+              <div class="tab-panel" data-panel="quizzes" role="tabpanel" hidden>
+                <div id="quiz-list-header" class="section-toolbar">
+                  <div>
+                    <h2 class="section-title">Testler</h2>
+                    <p class="section-sub">Belgelerinden Otomatik Test Üret</p>
+                  </div>
+                  <button type="button" id="btn-generate-quiz" class="btn btn-primary btn-sm">Yeni Test</button>
+                </div>
+                <div id="quiz-set-list" class="set-card-grid"></div>
+                <p id="quiz-empty" class="empty-state" hidden>Henüz Test Yok.</p>
+              </div>
+
+              <div class="tab-panel" data-panel="summaries" role="tabpanel" hidden>
+                <div id="summary-list-header" class="section-toolbar">
+                  <div>
+                    <h2 class="section-title">Özetler</h2>
+                    <p class="section-sub">Belgelerinden Otomatik Özet Üret</p>
+                  </div>
+                  <button type="button" id="btn-generate-summary" class="btn btn-primary btn-sm">Yeni Özet</button>
+                </div>
+                <div id="summary-set-list" class="set-card-grid"></div>
+                <p id="summary-empty" class="empty-state" hidden>Henüz Özet Yok.</p>
+              </div>
+
+              <div class="tab-panel" data-panel="statistics" role="tabpanel" hidden>
+                <div class="section-toolbar">
+                  <div>
+                    <h2 class="section-title">Ders İstatistikleri</h2>
+                    <p class="section-sub">Bu Dersin İstatistikleri</p>
+                  </div>
+                </div>
+                <div id="stats-grid" class="stats-grid" aria-label="Ders istatistikleri"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      </div>
+
+      <aside id="sources-sidebar" class="sources-sidebar" aria-label="Kaynaklar" hidden>
+        <header class="docs-rail-head">
+          <h2 class="docs-rail-title">Kaynaklar</h2>
+        </header>
+        <div id="drop-zone" class="sources-upload">
+          <button type="button" id="btn-upload-pdf" class="btn btn-secondary btn-sm btn-block sources-upload-btn">
+            PDF Yükle
+          </button>
+          <input type="file" id="document-file-input" accept=".pdf,application/pdf" hidden />
+        </div>
+        <ul id="document-list" class="document-list document-list--rail"></ul>
+        <p id="document-list-empty" class="empty-state empty-state--rail" hidden>Henüz Belge Yok.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div id="flashcard-overlay" class="study-overlay" hidden>
+    <div class="study-sheet" role="dialog" aria-modal="true" aria-labelledby="flashcard-detail-title">
+      <header class="study-sheet-head">
+        <button type="button" id="btn-flashcard-back" class="btn btn-ghost btn-sm">← Kapat</button>
+        <div class="study-sheet-titles">
+          <h2 id="flashcard-detail-title" class="study-sheet-title">Set</h2>
+          <span id="flashcard-progress" class="section-meta"></span>
+        </div>
+      </header>
+      <div id="flashcard-study" class="flashcard-study">
+        <div id="flashcard-3d" class="flashcard-3d" tabindex="0" role="button" aria-label="Kartı çevir">
+          <div id="flashcard-inner" class="flashcard-inner">
+            <div class="flashcard-face flashcard-face--front">
+              <div id="flashcard-front"></div>
+            </div>
+            <div class="flashcard-face flashcard-face--back">
+              <div id="flashcard-back"></div>
+            </div>
+          </div>
+        </div>
+        <p id="flashcard-hint" class="flashcard-hint">Cevabı görmek için tıkla</p>
+        <div class="flashcard-nav">
+          <button type="button" id="btn-flashcard-prev" class="btn btn-ghost btn-sm">Önceki</button>
+          <button type="button" id="btn-flashcard-next" class="btn btn-ghost btn-sm">Sonraki</button>
+        </div>
+        <div id="flashcard-actions" class="flashcard-actions hidden" hidden>
+          <button type="button" id="btn-flashcard-unknown" class="btn btn-secondary">Bilemedim</button>
+          <button type="button" id="btn-flashcard-known" class="btn btn-primary">Bildim</button>
+        </div>
+      </div>
+      <div id="flashcard-summary" class="quiz-summary" hidden></div>
+    </div>
+  </div>
+
+  <div id="quiz-overlay" class="study-overlay" hidden>
+    <div class="study-sheet study-sheet--wide" role="dialog" aria-modal="true" aria-labelledby="quiz-detail-title">
+      <header class="study-sheet-head">
+        <button type="button" id="btn-quiz-back" class="btn btn-ghost btn-sm">← Kapat</button>
+        <div class="study-sheet-titles">
+          <h2 id="quiz-detail-title" class="study-sheet-title">Test</h2>
+        </div>
+      </header>
+      <div id="quiz-flow" class="quiz-flow" hidden>
+        <div class="quiz-progress">
+          <div class="quiz-progress-track">
+            <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+          </div>
+          <span id="quiz-progress-label" class="quiz-progress-label"></span>
+        </div>
+        <div id="quiz-question-area" class="quiz-question-area"></div>
+      </div>
+      <div id="quiz-summary" class="quiz-summary" hidden></div>
+    </div>
+  </div>
+
+  <div id="summary-overlay" class="study-overlay" hidden>
+    <div class="study-sheet study-sheet--wide" role="dialog" aria-modal="true" aria-labelledby="summary-detail-title">
+      <header class="study-sheet-head">
+        <button type="button" id="btn-summary-back" class="btn btn-ghost btn-sm">← Kapat</button>
+        <div class="study-sheet-titles">
+          <h2 id="summary-detail-title" class="study-sheet-title">Özet</h2>
+          <span id="summary-detail-meta" class="section-meta"></span>
+        </div>
+      </header>
+      <div id="summary-view" class="summary-view"></div>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title" class="modal-title">Onay</h2>
+      <p id="confirm-message" class="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel" class="btn btn-secondary">Vazgeç</button>
+        <button type="button" id="confirm-ok" class="btn btn-primary">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="prompt-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prompt-title">
+      <h2 id="prompt-title" class="modal-title">Giriş</h2>
+      <label id="prompt-label" class="field-label" for="prompt-input"></label>
+      <input type="text" id="prompt-input" class="field-input" autocomplete="off" />
+      <div class="modal-actions">
+        <button type="button" id="prompt-cancel" class="btn btn-secondary">Vazgeç</button>
+        <button type="button" id="prompt-ok" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="new-course-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="new-course-heading">
+      <h2 id="new-course-heading" class="modal-title">Yeni ders</h2>
+      <label class="field-label" for="new-course-input">Ders adı</label>
+      <input type="text" id="new-course-input" class="field-input" placeholder="örn. Veri Yapıları" autocomplete="off" />
+      <p class="field-label">Renk</p>
+      <div id="new-course-color-picker"></div>
+      <div class="modal-actions">
+        <button type="button" id="new-course-cancel" class="btn btn-secondary">Vazgeç</button>
+        <button type="button" id="new-course-ok" class="btn btn-primary">Oluştur</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="color-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="color-modal-heading">
+      <h2 id="color-modal-heading" class="modal-title">Ders rengi</h2>
+      <div id="color-modal-picker"></div>
+      <div class="modal-actions">
+        <button type="button" id="color-modal-cancel" class="btn btn-secondary">Vazgeç</button>
+        <button type="button" id="color-modal-ok" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="generate-modal" class="study-overlay" hidden>
+    <div class="study-sheet study-sheet--form" role="dialog" aria-modal="true" aria-labelledby="generate-modal-title">
+      <header class="study-sheet-head">
+        <h2 id="generate-modal-title" class="study-sheet-title">Oluştur</h2>
+        <button type="button" id="generate-modal-close" class="btn btn-ghost btn-icon" aria-label="Kapat">
+          <span class="ico-close" aria-hidden="true"></span>
+        </button>
+      </header>
+      <form id="generate-form" class="generate-form">
+        <label id="generate-title-label" class="field-label" for="generate-title">Başlık</label>
+        <input type="text" id="generate-title" class="field-input" required />
+        <div id="generate-count-group">
+          <label id="generate-count-label" class="field-label" for="generate-count">Sayı</label>
+          <input type="number" id="generate-count" class="field-input" min="1" max="30" value="8" required />
+        </div>
+        <div id="generate-difficulty-group">
+          <p class="field-label" id="generate-difficulty-label">Zorluk</p>
+          <div class="difficulty-pills" role="radiogroup" aria-labelledby="generate-difficulty-label">
+            <label class="difficulty-pill">
+              <input type="radio" name="generate-difficulty" value="easy" />
+              <span>Kolay</span>
+            </label>
+            <label class="difficulty-pill">
+              <input type="radio" name="generate-difficulty" value="medium" checked />
+              <span>Orta</span>
+            </label>
+            <label class="difficulty-pill">
+              <input type="radio" name="generate-difficulty" value="hard" />
+              <span>Zor</span>
+            </label>
+          </div>
+        </div>
+        <div id="generate-length-group" hidden>
+          <p class="field-label" id="generate-length-label">Özet uzunluğu</p>
+          <div class="difficulty-pills" role="radiogroup" aria-labelledby="generate-length-label">
+            <label class="difficulty-pill">
+              <input type="radio" name="generate-length" value="short" />
+              <span>Kısa</span>
+            </label>
+            <label class="difficulty-pill">
+              <input type="radio" name="generate-length" value="medium" checked />
+              <span>Orta</span>
+            </label>
+            <label class="difficulty-pill">
+              <input type="radio" name="generate-length" value="long" />
+              <span>Uzun</span>
+            </label>
+          </div>
+        </div>
+        <p id="generate-form-error" class="form-error" hidden></p>
+        <div class="modal-actions">
+          <button type="button" id="generate-cancel" class="btn btn-secondary">Vazgeç</button>
+          <button type="submit" id="generate-submit" class="btn btn-primary">Oluştur</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/colors.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/a.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

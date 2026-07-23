@@ -1,0 +1,480 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 700px at 8% -10%, rgba(111, 107, 240, 0.14), transparent 55%),
+    radial-gradient(900px 600px at 100% 0%, rgba(245, 185, 66, 0.08), transparent 50%),
+    linear-gradient(165deg, var(--bg-0) 0%, var(--bg-1) 42%, var(--bg-2) 100%);
+  background-attachment: fixed;
+  color-scheme: dark;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(236, 236, 244, 0.02) 3px,
+      rgba(236, 236, 244, 0.02) 4px
+    );
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--brand);
+}
+
+strong {
+  font-weight: 650;
+}
+
+:focus-visible {
+  outline: 2px solid var(--course-color);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+
+.ico-menu {
+  display: block;
+  width: 18px;
+  height: 12px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  position: relative;
+}
+.ico-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+}
+
+.ico-close {
+  display: block;
+  width: 14px;
+  height: 14px;
+  position: relative;
+}
+.ico-close::before,
+.ico-close::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 14px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.ico-close::before { transform: translateX(-50%) rotate(45deg); }
+.ico-close::after { transform: translateX(-50%) rotate(-45deg); }
+
+.ico-send {
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 12px;
+  border-color: transparent transparent transparent currentColor;
+  margin-left: 2px;
+}
+
+.ico-plus {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  position: relative;
+  vertical-align: middle;
+}
+.ico-plus::before,
+.ico-plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  border-radius: 1px;
+}
+.ico-plus::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+}
+.ico-plus::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+}
+
+.nav-ico,
+.dash-ico,
+.course-tile-mark,
+.dash-course-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-ico {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  opacity: 0.85;
+}
+
+.ico-home::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-top: none;
+  border-radius: 0 0 2px 2px;
+}
+.ico-home::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 7px solid currentColor;
+}
+
+.ico-courses::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 7px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px 0 0 1px;
+}
+.ico-courses::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 7px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 0 1px 1px 0;
+}
+
+.ico-doc::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 11px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.ico-doc::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 5px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 3px 0 currentColor, 0 6px 0 currentColor;
+}
+
+.ico-flash::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  width: 13px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(-8deg);
+}
+.ico-flash::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 13px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: var(--surface-raised);
+}
+
+.ico-quiz::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.ico-quiz::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  width: 7px;
+  height: 4px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.ico-stats::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  bottom: 2px;
+  width: 3px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 1px;
+  box-shadow: 5px -4px 0 currentColor, 10px 0 0 currentColor;
+}
+
+.ico-gear::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.ico-gear::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 1px;
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  box-shadow:
+    0 14px 0 currentColor,
+    7px 7px 0 currentColor,
+    -7px 7px 0 currentColor;
+}
+
+.dash-ico {
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+
+.dash-ico.ico-courses::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 7px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px 0 0 1px;
+}
+.dash-ico.ico-courses::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 3px;
+  width: 7px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 0 1px 1px 0;
+}
+.dash-ico.ico-doc::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 12px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.dash-ico.ico-doc::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  width: 6px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 3px 0 currentColor, 0 6px 0 currentColor;
+}
+.dash-ico.ico-flash::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 5px;
+  width: 14px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(-8deg);
+}
+.dash-ico.ico-flash::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  width: 14px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.15;
+}
+.dash-ico.ico-quiz::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.dash-ico.ico-quiz::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  width: 7px;
+  height: 4px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.dash-ico.ico-clock::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.dash-ico.ico-clock::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 1.5px;
+  height: 6px;
+  background: currentColor;
+  transform: translateX(-50%);
+  box-shadow: 3px 3px 0 -0.2px currentColor;
+}
+
+.drop-ico {
+  display: block;
+  width: 40px;
+  height: 48px;
+  margin: 0 auto var(--sp-3);
+  border: 2px solid var(--muted);
+  border-radius: 4px 10px 4px 4px;
+  position: relative;
+  opacity: 0.55;
+}
+.drop-ico::before {
+  content: "PDF";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
