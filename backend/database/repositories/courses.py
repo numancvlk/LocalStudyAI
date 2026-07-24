@@ -1,6 +1,8 @@
-import sqlite3
 from __future__ import annotations
+
+import sqlite3
 from typing import Any
+
 from backend.database.connection import get_connection
 from backend.database.repositories import statistics as stats_repo
 

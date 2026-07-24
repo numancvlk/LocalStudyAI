@@ -1,8 +1,10 @@
+from __future__ import annotations
+
 import json
 import sqlite3
-from __future__ import annotations
-from backend.database.connection import get_connection
 from typing import Any
+
+from backend.database.connection import get_connection
 
 def _parse_sources(raw: str | None) -> list[dict[str, Any]]:
     if not raw:

@@ -945,14 +945,16 @@
     s.flashcardSets.forEach((set, index) => {
       const progress = ui().getFlashProgress(s.activeCourseId, set.id);
       const total = set.card_count || progress.total || 0;
-      const studied = Math.min(progress.studied || 0, total);
-      const resumeIndex = Math.min(progress.index || 0, Math.max(0, total - 1));
+      const answered = Object.keys(progress.results || {}).length;
+      const studied = Math.min(Math.max(Number(progress.studied) || 0, answered), total);
+      const resumeIndex = Math.min(Math.max(0, Number(progress.index) || 0), Math.max(0, total - 1));
+      const completed = total > 0 && answered >= total;
       const pct = total > 0
-        ? (progress.completed ? 100 : Math.round((Math.max(studied, resumeIndex) / total) * 100))
+        ? (completed ? 100 : Math.round((studied / total) * 100))
         : 0;
-      const statusLabel = progress.completed
+      const statusLabel = completed
         ? "Tamamlandı"
-        : studied > 0 || resumeIndex > 0
+        : studied > 0 || (resumeIndex > 0 && !completed)
           ? `Kaldığın yer · ${Math.min(resumeIndex + 1, total)}/${total}`
           : `${total} kart`;
 
@@ -1128,7 +1130,10 @@
       return;
     }
     s.flashcardSets = await api().listFlashcardSets(s.activeCourseId);
-    renderFlashcardSets();
+    const overlayOpen = els["flashcard-overlay"] && !els["flashcard-overlay"].hidden;
+    if (!overlayOpen || !s.activeFlashcardSet) {
+      renderFlashcardSets();
+    }
   }
 
   async function openFlashcardSet(setId) {
@@ -1139,12 +1144,17 @@
       const cards = setItem.cards || [];
       const progress = ui().getFlashProgress(state().activeCourseId, setId);
       const total = cards.length;
-      const results = { ...(progress.results || {}) };
+      const cardIds = new Set(cards.map((card) => String(card.id)));
+      const results = {};
+      Object.entries(progress.results || {}).forEach(([id, value]) => {
+        if (cardIds.has(String(id))) results[String(id)] = value;
+      });
+      const answered = Object.keys(results).length;
+      const reallyCompleted = total > 0 && answered >= total;
       let startIndex = 0;
       let phase = "study";
 
-      if (progress.completed && total > 0) {
-        // Tamamlanmış set: özetten devam / tekrar
+      if (reallyCompleted) {
         phase = "summary";
         startIndex = Math.max(0, total - 1);
       } else if (total > 0) {
@@ -1839,8 +1849,21 @@
           difficulty,
         });
         closeGenerateModal();
+        if (created && created.id != null) {
+          ui().clearFlashProgress(s.activeCourseId, created.id);
+        }
+        state().activeTab = "flashcards";
+        els.tabs.forEach((tab) => {
+          const active = tab.dataset.tab === "flashcards";
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        els.panels.forEach((panel) => {
+          const active = panel.dataset.panel === "flashcards";
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
         await loadFlashcards();
-        setTab("flashcards");
         if (created && created.id) await openFlashcardSet(created.id);
       } else if (mode === "quizzes") {
         const created = await api().generateQuiz(s.activeCourseId, {

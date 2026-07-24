@@ -275,12 +275,14 @@
       if (!Number.isFinite(index)) {
         index = studied < total ? studied : 0;
       }
+      const results = raw.results && typeof raw.results === "object" ? raw.results : {};
+      const answered = Object.keys(results).length;
       return {
         index: Math.max(0, index),
-        studied: Math.max(0, studied),
+        studied: Math.max(0, studied, answered),
         total,
-        results: raw.results && typeof raw.results === "object" ? raw.results : {},
-        completed: !!raw.completed || (total > 0 && studied >= total),
+        results,
+        completed: total > 0 && answered >= total,
         date: raw.date || null,
       };
     } catch {
@@ -306,12 +308,14 @@
     const studied = Number(payload.studied) || 0;
     let index = Number(payload.index);
     if (!Number.isFinite(index)) index = studied < total ? studied : 0;
+    const results = payload.results && typeof payload.results === "object" ? payload.results : {};
+    const answered = Object.keys(results).length;
     all[`${courseId}_${setId}`] = {
       index: Math.max(0, index),
-      studied: Math.max(0, studied),
+      studied: Math.max(0, studied, answered),
       total,
-      results: payload.results && typeof payload.results === "object" ? payload.results : {},
-      completed: !!payload.completed || (total > 0 && studied >= total),
+      results,
+      completed: !!payload.completed || (total > 0 && answered >= total),
       date: new Date().toISOString(),
     };
     localStorage.setItem(FLASH_PROGRESS_KEY, JSON.stringify(all));
