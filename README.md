@@ -48,7 +48,7 @@ pip install -r requirements.txt
 
 | Kategori | Teknolojiler |
 |---|---|
-| 🖼️ Arayüz | HTML · CSS · JavaSript |
+| 🖼️ Arayüz | HTML · CSS · JavaScript |
 | 🗄️ Veritabanı | SQLite · ChromaDB |
 | 🤖 Yapay Zeka | Ollama · LangChain |
 | 📄 PDF | pymupdf |
