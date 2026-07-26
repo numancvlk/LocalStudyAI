@@ -52,7 +52,7 @@ pip install -r requirements.txt
 | 🗄️ Veritabanı | SQLite · ChromaDB |
 | 🤖 Yapay Zeka | Ollama · LangChain |
 | 📄 PDF | pymupdf |
-| ⚙️ Altyapı | python-dotenv |
+| ⚙️ Altyapı | python-dotenv · FastAPI |
 
 ---
 
